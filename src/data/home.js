@@ -2,8 +2,10 @@
 // their own). Facts and figures come from the company profile (2026) and what the client has
 // confirmed; nothing else is claimed. Other photos are from Unsplash (see src/data/about.js).
 //
-// "Who we are" photos (public/images/home), from Unsplash and converted to black and white, like
-// good-fella's studio shots: who-wall-bw (1488161628813-04466f872be2), who-laptop-bw
+// "Who we are" photos (public/images/home), converted to black and white, like good-fella's studio
+// shots. who-kisumu-bw is "Kisumu Skyscrapers" by Will Ochieng' on Wikimedia Commons (CC BY 4.0,
+// https://commons.wikimedia.org/wiki/File:Kisumu_Skyscrapers.jpg), cropped and made grayscale.
+// The rest are from Unsplash: who-wall-bw (1488161628813-04466f872be2, no longer used), who-laptop-bw
 // (1496181133206-80ce9b88a853), who-meeting-bw (1521737604893-d14cc237f11d) and who-hands-bw
 // (1600880292089-90a7e086ee0c, a team clasping hands).
 
@@ -62,7 +64,7 @@ export const whoWeAre = {
     {
       title: 'Rooted in Kisumu.',
       text: 'A registered Kenyan company based in Kisumu Town West, serving more than 50 clients across East Africa.',
-      image: { src: '/images/home/who-wall-bw.jpg', alt: 'A young man in a dark jacket sitting on a white wall' },
+      image: { src: '/images/home/who-kisumu-bw.jpg', alt: 'A street in central Kisumu lined with office towers, in black and white' },
     },
     {
       title: 'One partner, two worlds.',
