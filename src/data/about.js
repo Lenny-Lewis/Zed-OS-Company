@@ -13,6 +13,9 @@ const img = {
   driving: { src: '/images/about/driving.jpg', alt: 'A driver at the wheel on an evening drive' }, // 1449965408869-eaa3f722e40d
   vanRoad: { src: '/images/about/van-road.jpg', alt: 'A van on a desert road trip' }, // 1469854523086-cc02fe5d8800
   acacia: { src: '/images/about/acacia.jpg', alt: 'An acacia tree on the savanna at sunset' }, // 1516026672322-bc52d61a55d5
+  // "KISU - Boats and landing sites on Lake Victoria at Kisumu, Kenya, 2012" by Josep M. Gracia on
+  // Wikimedia Commons (CC BY-SA 4.0), resized: fishing boats at Dunga Beach.
+  kisumuLake: { src: '/images/about/kisumu-lake.jpg', alt: 'Painted fishing boats at Dunga Beach on Lake Victoria, Kisumu' },
   teamLaptops: { src: '/images/about/team-laptops.jpg', alt: 'A team working together on laptops' }, // 1522071820081-009f0129c71c
   teamDesk: { src: '/images/about/team-desk.jpg', alt: 'Colleagues reviewing work on a laptop' }, // 1531545514256-b1400bc00f31
   meeting: { src: '/images/about/meeting.jpg', alt: 'Hands and laptops around a meeting table' }, // 1517245386807-bb43f82c33c4
@@ -91,7 +94,7 @@ export const story = {
   callout: 'To be East Africa’s most trusted single partner for supplies, digital systems and operational support.',
 }
 
-export const oval = { image: img.acacia, top: 'From Kisumu', bottom: 'Across East Africa' }
+export const oval = { image: img.kisumuLake, top: 'From Kisumu', bottom: 'Across East Africa' }
 
 export const values = [
   {
