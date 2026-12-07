@@ -46,15 +46,18 @@ export function seasonScript() {
   return `try{(function(){var c=${cal},d=document.documentElement,s=sessionStorage,q=new URLSearchParams(location.search).get('season');if(q==='auto'){s.removeItem('${OVERRIDE_KEY}')}else if(q){s.setItem('${OVERRIDE_KEY}',q)}var o=s.getItem('${OVERRIDE_KEY}');var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());var on=o==='off'?false:o?true:(t>=c.start&&t<=c.end);if(!on)return;var p='festive';for(var i=0;i<c.phases.length;i++){var x=c.phases[i];if(o===x.id||(!o||o==='on')&&t>=x.from&&t<=x.to){p=x.id}}d.setAttribute('data-season','festive');d.setAttribute('data-festive-phase',p);if(localStorage.getItem('${LIGHTS_KEY}')==='off')d.setAttribute('data-lights','off')})()}catch(e){}`
 }
 
-/** What the bar says in each phase. `null` → hidden. */
+/**
+ * What the greeting card says in each phase: a small eyebrow, a headline, a line under it and an
+ * optional link. `null` → hidden.
+ */
 export function festiveMessage(phase) {
   switch (phase) {
     case 'jamhuri':
-      return { text: 'Happy Jamhuri Day, Kenya.' }
+      return { eyebrow: '12 December · Jamhuri Day', title: 'Happy Jamhuri Day, Kenya.', text: 'Proudly Kenyan, proudly Kisumu.' }
     case 'christmas':
-      return { text: 'Merry Christmas from all of us at Zed.' }
+      return { eyebrow: 'Merry Christmas', title: 'Merry Christmas.', text: 'Wishing you and yours a joyful season, from all of us at Zed.' }
     case 'newyear':
-      return { text: `Here's to ${NEXT_YEAR}. Let's build it together.`, link: { href: '/contact', label: 'Start a project' } }
+      return { eyebrow: 'Happy New Year', title: `Here's to ${NEXT_YEAR}.`, text: "Let's build it together.", link: { href: '/contact', label: 'Start a project' } }
     case 'festive':
       return null // decided by festiveBuildUpMessage (depends on the date)
     default:
@@ -66,11 +69,11 @@ export function festiveMessage(phase) {
 export function festiveBuildUpMessage(todayIso) {
   if (todayIso && todayIso >= `${y}-12-13`) {
     if (HOLIDAY_BREAK) {
-      return { text: `We're on a short break from ${HOLIDAY_BREAK.from} to ${HOLIDAY_BREAK.to}. WhatsApp stays on for urgent support.` }
+      return { eyebrow: 'Holiday hours', title: "We're on a short break.", text: `${HOLIDAY_BREAK.from} to ${HOLIDAY_BREAK.to}. WhatsApp stays on for urgent support.` }
     }
-    return { text: `Planning ${NEXT_YEAR}? Let's talk before the break.`, link: { href: '/contact', label: "Let's talk" } }
+    return { eyebrow: "Season's greetings", title: `Planning ${NEXT_YEAR}?`, text: "Let's talk before the break.", link: { href: '/contact', label: "Let's talk" } }
   }
-  return { text: `Season's greetings from Zed. Thank you for a great ${FESTIVE_YEAR}.` }
+  return { eyebrow: "Season's greetings", title: `Thank you for a great ${FESTIVE_YEAR}.`, text: 'Warm wishes from all of us at Zed, Kisumu.' }
 }
 
 /** Today in Nairobi as YYYY-MM-DD (browser only). */

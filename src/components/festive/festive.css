@@ -1,32 +1,40 @@
-/* The festive bar (FestiveBar.jsx). Only loaded in season. */
+/* The festive greeting card (FestiveBar.jsx). Only loaded in season. */
 
 .fz-bar {
+  --fz-gold: var(--festive-gold, #f6c36a);
+  --fz-brand: var(--brand, #fd551d);
   position: fixed;
   left: 1.5rem;
   bottom: 1.5rem;
   /* Above page content and the footer (z-45), level with the WhatsApp button, below the header (120). */
   z-index: 50;
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  max-width: min(34rem, calc(100vw - 3rem));
-  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
-  background: rgba(12, 12, 14, 0.88);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(246, 195, 106, 0.28);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(253, 85, 29, 0.12);
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: min(23.5rem, calc(100vw - 3rem));
+  padding: 1.55rem 0.55rem 1rem 1.15rem;
   color: #f4f4f5;
   font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  animation: fz-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  /* Warm glow under the lights, fading into the site's black. The gradient border is the second layer. */
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(246, 195, 106, 0.13), transparent 60%) padding-box,
+    linear-gradient(160deg, #17110b, #0b0b0c 55%, #0d0a09) padding-box,
+    linear-gradient(115deg, rgba(246, 195, 106, 0.75), rgba(253, 85, 29, 0.55) 45%, rgba(246, 195, 106, 0.12) 80%) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(253, 85, 29, 0.1);
+  animation: fz-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 /* Leave room for the WhatsApp button (bottom-right, 3rem wide) on small screens. */
 @media (max-width: 639px) {
   .fz-bar {
     left: 1rem;
-    bottom: 1.5rem;
-    max-width: calc(100vw - 1rem - 5.5rem);
+    bottom: 1.25rem;
+    width: calc(100vw - 1rem - 5.25rem);
+    padding: 1.4rem 0.35rem 0.85rem 0.95rem;
   }
 }
 
@@ -39,66 +47,129 @@ html[data-menu-open] .fz-bar {
   pointer-events: none;
 }
 
-.fz-bulb {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin-right: 0.45rem;
-  border-radius: 50%;
-  background: var(--festive-gold, #f6c36a);
-  box-shadow: 0 0 8px 2px rgba(246, 195, 106, 0.6);
-  animation: fz-twinkle 2.6s ease-in-out infinite;
+/* ---- The string of lights, draped across the top edge ---- */
+.fz-string {
+  position: absolute;
+  left: -0.4rem;
+  right: -0.4rem;
+  top: -0.55rem;
+  width: calc(100% + 0.8rem);
+  height: 1.9rem;
+  overflow: visible;
+  pointer-events: none;
+}
+.fz-wire {
+  fill: none;
+  stroke: rgba(236, 226, 205, 0.4);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.fz-cap { fill: #3a342c; }
+.fz-light {
+  animation: fz-glow 2.8s ease-in-out infinite;
+}
+.fz-light-gold { fill: #f6c36a; filter: drop-shadow(0 0 2.5px rgba(246, 195, 106, 0.95)); }
+.fz-light-brand { fill: #fd551d; filter: drop-shadow(0 0 2.5px rgba(253, 85, 29, 0.95)); }
+.fz-light-warm { fill: #fff1d6; filter: drop-shadow(0 0 2.5px rgba(255, 236, 200, 0.95)); }
+
+/* A four-point sparkle tucked in the corner. */
+.fz-sparkle {
+  position: absolute;
+  right: 0.95rem;
+  bottom: 0.85rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: var(--fz-gold);
+  filter: drop-shadow(0 0 4px rgba(246, 195, 106, 0.8));
+  animation: fz-sparkle 3.4s ease-in-out infinite;
 }
 
+/* ---- Text ---- */
+.fz-body { flex: 1; min-width: 0; }
+.fz-body p { margin: 0; }
+.fz-eyebrow {
+  color: var(--fz-gold);
+  font-family: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.fz-title {
+  margin-top: 0.35rem !important;
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fbf7ef;
+}
 .fz-text {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  letter-spacing: -0.005em;
+  margin-top: 0.4rem !important;
+  color: rgba(244, 244, 245, 0.62);
+  font-size: 0.8rem;
+  line-height: 1.45;
 }
-
 .fz-link {
-  color: var(--festive-gold, #f6c36a);
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--fz-brand);
+  color: #0a0a0a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   text-decoration: none;
-  white-space: nowrap;
+  transition: background-color 0.2s ease;
 }
-.fz-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.fz-link:focus-visible { outline: 2px solid var(--festive-gold, #f6c36a); outline-offset: 2px; }
+.fz-link:hover { background: var(--fz-gold); }
+.fz-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
+@media (max-width: 639px) {
+  .fz-title { font-size: 1.15rem; }
+  .fz-text { font-size: 0.75rem; }
+  .fz-sparkle { right: 0.75rem; bottom: 0.7rem; }
+}
+
+/* ---- Controls ---- */
+.fz-controls { display: flex; flex: none; gap: 0.1rem; margin-top: -0.3rem; }
 .fz-icon {
-  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.85rem;
+  height: 1.85rem;
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(244, 244, 245, 0.6);
+  color: rgba(244, 244, 245, 0.5);
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.fz-icon:first-of-type { margin-left: 0.35rem; }
 .fz-icon:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-.fz-icon:focus-visible { outline: 2px solid var(--festive-gold, #f6c36a); outline-offset: -2px; }
+.fz-icon:focus-visible { outline: 2px solid var(--fz-gold); outline-offset: -2px; }
 
-html[data-lights="off"] .fz-bulb {
-  animation: none;
-  background: rgba(246, 195, 106, 0.35);
-  box-shadow: none;
-}
+/* Lights off: the bulbs go dim and still. */
+html[data-lights="off"] .fz-light { animation: none; opacity: 0.3; filter: none; }
+html[data-lights="off"] .fz-sparkle { animation: none; opacity: 0.4; filter: none; }
 
 @keyframes fz-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes fz-twinkle {
+@keyframes fz-glow {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+  50% { opacity: 0.35; }
+}
+@keyframes fz-sparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fz-bar, .fz-bulb { animation: none; }
+  .fz-bar, .fz-light, .fz-sparkle { animation: none; }
 }
