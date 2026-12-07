@@ -237,6 +237,7 @@ Serialize `FESTIVE` into the script with `JSON.stringify` so the dates live in o
 | Entry points | `src/components/festive/Festive.jsx` (`FestiveChrome`, `FestiveLights`, `useSeasonalText`) |
 | Navbar string of lights, CTA "Plan 2027", gold star on the orbit mark | `curtain-navigation.tsx`, `zed-orbit-mark.tsx`, `globals.css` |
 | Footer + home contact copy, WhatsApp halo | `Footer.js`, `HomeContact.jsx`, `WhatsAppButton.js` |
+| Home hero 3D Christmas tree (replaces the ink sculpture in season) | `src/components/festive/FestiveTree3D.tsx`, `public/models/festive-tree/`, `seasonalArt` prop on `ink-orbit-hero.tsx`, CSS in `globals.css`. Model rebuilt by `tools/build-festive-tree.py`. **Licence to confirm:** see `public/models/festive-tree/License.txt` |
 
 How it differs from the plan:
 - **The bar is a small card pinned bottom-left, not a strip across the top.** The header is fixed and

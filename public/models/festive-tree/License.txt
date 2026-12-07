@@ -1,0 +1,12 @@
+"Christmas Tree Set - Hand Painted"
+Author: TODO (not yet confirmed)
+Source: TODO (not yet confirmed; downloaded from Sketchfab)
+License: TODO. Confirm the licence before this goes live. If it is CC BY, add the
+credit to the footer the same way as the truck (src/components/ui/truck-footer.tsx).
+
+Changes: the OBJ (model_0.obj + christmas.tga.png) was split into named parts
+(branches, garland, star, ornaments, presents, trunk) and the texture cropped to
+the branch mask by tools/build-festive-tree.py, which also bakes in vertex colours for
+the gifts, baubles and branches (the colour texture didn't ship with the download), then compressed with glTF Transform
+(optimize: weld, meshopt, WebP texture). The site recolours it when it loads
+(src/components/festive/FestiveTree3D.tsx). Used only during the festive season.

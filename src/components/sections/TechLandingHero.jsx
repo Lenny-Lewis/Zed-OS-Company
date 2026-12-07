@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import InkOrbitHero from '@/components/ui/ink-orbit-hero'
-import { FestiveLights } from '@/components/festive/Festive'
+import { FestiveHeroTree, FestiveLights } from '@/components/festive/Festive'
 
 const accents = ['Digital Systems', 'AI & ML', 'Smart Operations']
 
@@ -33,6 +33,7 @@ export default function TechLandingHero() {
         sculptureLabel=""
         sculptureHint="Drag to rotate · Click to reforge"
         sculptureSeed={7}
+        seasonalArt={<FestiveHeroTree />}
         minHeight="100svh"
       />
       <FestiveLights />

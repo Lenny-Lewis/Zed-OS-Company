@@ -12,6 +12,7 @@ import { nairobiToday } from '@/lib/season'
 
 const FestiveBar = dynamic(() => import('./FestiveBar'), { ssr: false })
 const FestiveLightsCanvas = dynamic(() => import('./FestiveLightsCanvas'), { ssr: false })
+const FestiveTree3D = dynamic(() => import('./FestiveTree3D'), { ssr: false })
 
 /** The season's message card. Mounted once, in SiteChrome. */
 export function FestiveChrome() {
@@ -26,6 +27,14 @@ export function FestiveLights() {
   const reduced = usePrefersReducedMotion()
   if (!season || !season.lightsOn || reduced) return null
   return <FestiveLightsCanvas burst={season.phase === 'newyear' && isNewYearsEveOrDay()} />
+}
+
+/** The home hero's festive art (InkOrbitHero `seasonalArt`). Nothing loads out of season. */
+export function FestiveHeroTree() {
+  const season = useSeason()
+  const reduced = usePrefersReducedMotion()
+  if (!season) return null
+  return <FestiveTree3D lightsOn={season.lightsOn} reduced={reduced} />
 }
 
 function isNewYearsEveOrDay() {

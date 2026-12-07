@@ -33,6 +33,11 @@ export type InkOrbitHeroProps = {
   sculptureLabel?: string
   /** Under the sculpture. Empty hides it. */
   sculptureHint?: string
+  /**
+   * Art shown instead of the sculpture during the festive season. Both are rendered; CSS in
+   * globals.css shows one by <html data-season>, so neither flashes before hydration.
+   */
+  seasonalArt?: React.ReactNode
   /** Minimum height of the hero panel. Must be a definite length. */
   minHeight?: string
   className?: string
@@ -67,6 +72,7 @@ export default function InkOrbitHero({
   onReforge,
   sculptureLabel = "",
   sculptureHint = "Drag to rotate · Click to reforge",
+  seasonalArt,
   minHeight = "min(620px, 100svh)",
   className = "",
   style,
@@ -179,7 +185,7 @@ export default function InkOrbitHero({
             </div>
           </div>
           <div className="ih-art">
-            <div className="ih-art-fill">
+            <div className={"ih-art-fill" + (seasonalArt ? " ih-art-default" : "")}>
               <InkOrbitSculpture
                 height="100%"
                 theme={dark ? "dark" : "light"}
@@ -190,6 +196,7 @@ export default function InkOrbitHero({
                 hint={sculptureHint}
               />
             </div>
+            {seasonalArt && <div className="ih-art-fill ih-art-season">{seasonalArt}</div>}
           </div>
         </section>
       </div>

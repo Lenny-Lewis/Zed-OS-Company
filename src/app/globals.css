@@ -321,3 +321,46 @@ html[data-lights="off"] .festive-halo {
     animation: none;
   }
 }
+
+/* Home hero art: the ink sculpture, or in season the Christmas tree (FestiveTree3D). Hiding the
+   sculpture with display:none also idles it: its IntersectionObserver sees it leave. If the tree
+   can't load (no WebGL), it sets data-festive-tree="failed" and the sculpture comes back. */
+.ih-art-season { display: none; }
+html[data-season="festive"]:not([data-festive-tree="failed"]) .ih-art-default { display: none; }
+html[data-season="festive"]:not([data-festive-tree="failed"]) .ih-art-season {
+  display: block;
+  background: radial-gradient(55% 50% at 50% 42%, #17130d, #000 75%);
+}
+.fz-tree { position: absolute; inset: 0; }
+.fz-tree-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.fz-tree-canvas:active { cursor: grabbing; }
+.fz-tree-canvas:focus-visible { box-shadow: inset 0 0 0 2px #ececec; }
+.fz-tree[data-ready] .fz-tree-canvas { opacity: 1; }
+/* Same corner labels as the sculpture's HUD. */
+.fz-tree-hint {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(236, 236, 236, 0.45);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fz-tree-canvas { transition: none; }
+}
