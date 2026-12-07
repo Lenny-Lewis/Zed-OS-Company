@@ -71,8 +71,37 @@ function RingMasks({ id }: { id: string }) {
 
 const ringStyle = { fill: "none", strokeWidth: STROKE } as const
 
+const STAR_GOLD = "#f6c36a"
+// Where the festive star rests when it can't move: high on the ink ring, clear of the Z.
+const STAR_REST = ringPoint(-TILT, -2.2).split(" ")
+
+/**
+ * Festive season only: a point of warm light. "moving" flies laps of the ink ring; "static" rests
+ * on it (reduced motion, or lights switched off).
+ */
+function FestiveStar({ mode }: { mode: "moving" | "static" }) {
+  const body = (
+    <>
+      <circle r={42} fill={STAR_GOLD} opacity={0.22} />
+      <circle r={19} fill={STAR_GOLD} />
+      <circle r={8} fill="#fff8e8" />
+    </>
+  )
+  if (mode === "static") return <g transform={`translate(${STAR_REST[0]} ${STAR_REST[1]})`}>{body}</g>
+  return (
+    <g>
+      {body}
+      <animateMotion dur="7s" repeatCount="indefinite" path={INK_RING} />
+    </g>
+  )
+}
+
 /** The finished mark. The rings, Z and dot take `currentColor`; the second ring stays grey. */
-export function ZedOrbitMark({ className, ...props }: React.SVGProps<SVGSVGElement>) {
+export function ZedOrbitMark({
+  className,
+  star,
+  ...props
+}: React.SVGProps<SVGSVGElement> & { star?: "moving" | "static" }) {
   const id = React.useId()
   return (
     <svg viewBox={VIEW_BOX} className={className} aria-hidden="true" {...props}>
@@ -87,6 +116,7 @@ export function ZedOrbitMark({ className, ...props }: React.SVGProps<SVGSVGEleme
       </g>
       <polygon points={Z_POINTS} fill="currentColor" />
       <circle cx={DOT.x} cy={DOT.y} r={DOT.r} fill="currentColor" />
+      {star && <FestiveStar mode={star} />}
     </svg>
   )
 }

@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import Preloader from '@/components/Preloader'
+import { FestiveChrome } from '@/components/festive/Festive'
 import { PageTransitionProvider, PageTransitionOverlay } from '@/components/transition/PageTransition'
 
 export default function SiteChrome({ children }) {
@@ -19,6 +20,7 @@ export default function SiteChrome({ children }) {
       {children}
       {showFooter && <Footer />}
       {pathname !== '/' && <WhatsAppButton />}
+      <FestiveChrome />
       <PageTransitionOverlay />
     </PageTransitionProvider>
   )

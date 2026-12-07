@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import { AnimatedButton, AnimatedHeadline, LineLink } from './primitives'
 import { contact } from '@/data/home'
+import { useSeasonalText } from '@/components/festive/Festive'
+import { NEXT_YEAR } from '@/lib/season'
 import styles from './home.module.css'
 import s from './sections.module.css'
 
@@ -11,6 +13,7 @@ import s from './sections.module.css'
  * the right a short line, how to reach us, and the two ways in.
  */
 export default function HomeContact() {
+  const lead = useSeasonalText(contact.lead, `Closing the year with a project in mind? Tell us now and we’ll start ${NEXT_YEAR} strong.`)
   return (
     <section className={styles.light} data-header-tone="light" aria-label={contact.title}>
       <div className={styles.container}>
@@ -22,7 +25,7 @@ export default function HomeContact() {
             </div>
           </div>
           <div className={s.contactRight}>
-            <AnimatedHeadline text={contact.lead} as="h3" className={styles.h4} />
+            <AnimatedHeadline key={lead} text={lead} as="h3" className={styles.h4} />
             <div className={`${styles.body} ${s.contactProse}`}>
               <p>
                 <a href={`mailto:${contact.email}`} className={s.plainLink}>

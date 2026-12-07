@@ -7,6 +7,9 @@ import { usePathname } from "next/navigation"
 import gsap from "gsap"
 import { images } from "@/data/images"
 import { ZedOrbitForm, ZedOrbitMark } from "@/components/ui/zed-orbit-mark"
+import { useSeason } from "@/lib/use-season"
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion"
+import { NEXT_YEAR } from "@/lib/season"
 import "./curtain-navigation.css"
 
 /*
@@ -58,6 +61,9 @@ function Highlight({ href, children }: { href: string; children: string }) {
 
 export function CurtainNavigation() {
   const pathname = usePathname()
+  const season = useSeason()
+  const reducedMotion = usePrefersReducedMotion()
+  const star = season ? (season.lightsOn && !reducedMotion ? "moving" : "static") : undefined
   const root = React.useRef<HTMLDivElement>(null)
   const panel = React.useRef<HTMLDivElement>(null)
   const timeline = React.useRef<gsap.core.Timeline | null>(null)
@@ -295,12 +301,14 @@ export function CurtainNavigation() {
       <div className="site-header-wrapper">
         <header className="cn-header">
           <Link href="/" aria-label="ZedOS Technologies home" className="cn-brand" onClick={closeIfHere("/")}>
-            <ZedOrbitMark className="h-7 w-auto" />
+            <ZedOrbitMark className="h-7 w-auto" star={star} />
             <span>Zed</span>
           </Link>
           <div className="cn-actions">
             <Link href="/contact" className="cn-cta" onClick={closeIfHere("/contact")}>
-              Let&apos;s talk
+              {/* Both are server-rendered; CSS shows one by <html data-season>, so nothing flashes. */}
+              <span className="season-off">Let&apos;s talk</span>
+              <span className="season-on">Plan {NEXT_YEAR}</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M1 6h9.2M6.4 2.2 10.2 6l-3.8 3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
               </svg>
@@ -320,6 +328,7 @@ export function CurtainNavigation() {
               <i aria-hidden="true" />
             </button>
           </div>
+          <span className="cn-lights" aria-hidden="true" />
         </header>
       </div>
 

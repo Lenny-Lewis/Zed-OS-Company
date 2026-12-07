@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import InkOrbitHero from '@/components/ui/ink-orbit-hero'
+import { FestiveLights } from '@/components/festive/Festive'
 
 const accents = ['Digital Systems', 'AI & ML', 'Smart Operations']
 
@@ -17,7 +18,7 @@ export default function TechLandingHero() {
   const router = useRouter()
 
   return (
-    <div data-home-hero className="bg-black">
+    <div data-home-hero className="relative bg-black">
       <InkOrbitHero
         className="ih-fullbleed"
         theme="dark"
@@ -34,6 +35,7 @@ export default function TechLandingHero() {
         sculptureSeed={7}
         minHeight="100svh"
       />
+      <FestiveLights />
     </div>
   )
 }

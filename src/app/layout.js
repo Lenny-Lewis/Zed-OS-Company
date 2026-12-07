@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
+import { seasonScript } from '@/lib/season'
 
 export const metadata = {
   // Each page names itself ("About | Zed"); the home page is just "Zed".
@@ -74,6 +75,10 @@ export default function RootLayout({ children }) {
             __html: `try{if(sessionStorage.getItem('zedos:intro-seen')){document.documentElement.setAttribute('data-intro-seen','')}else{document.documentElement.setAttribute('data-intro-active','');sessionStorage.setItem('zedos:intro-seen','1')}}catch(e){};(function(){try{new MutationObserver(function(m){for(var i=0;i<m.length;i++){var a=m[i].attributeName;if(a&&(a==='bis_skin_checked'||a.indexOf('bis_')===0)){m[i].target.removeAttribute(a);}}}).observe(document.documentElement,{subtree:true,attributes:true});}catch(e){}})();`,
           }}
         />
+        {/* Festive season: marks <html data-season> before first paint, from the visitor's clock in
+            Nairobi time. Pages are prerendered, so a server-side date check would be frozen at build.
+            See src/lib/season.js and festive-season.md. */}
+        <script id="zedos-season" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: seasonScript() }} />
         {/* No JS (or a failed script) must not leave the site covered. */}
         <noscript>
           <style>{`[data-intro]{display:none!important}`}</style>

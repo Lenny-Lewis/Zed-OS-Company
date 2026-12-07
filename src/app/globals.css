@@ -232,3 +232,92 @@ html[data-immersive] [data-site-chrome] {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Festive season ("Lights On"). Everything here is scoped to <html data-season="festive">, which
+ * the head script in layout.js sets from src/lib/season.js, so out of season none of it applies.
+ * ------------------------------------------------------------------------------------------- */
+:root[data-season="festive"] {
+  --festive-gold: #f6c36a;
+  --brand-warm: color-mix(in oklab, var(--brand) 82%, var(--festive-gold));
+}
+:root[data-season="festive"] ::selection {
+  background: var(--brand-warm);
+}
+
+/* Seasonal copy: both versions are server-rendered and CSS picks one, so there's no flash. */
+.season-on { display: none; }
+:root[data-season="festive"] .season-on { display: inline; }
+:root[data-season="festive"] .season-off { display: none; }
+
+/* A string of lights along the bottom edge of the header bar. Two rows of dots, offset and
+   twinkling out of step: gold and the brand orange. Pure CSS. */
+.cn-lights { display: none; }
+:root[data-season="festive"] .cn-lights {
+  display: block;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -5px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(rgba(246, 195, 106, 0.18), rgba(246, 195, 106, 0.18)) center / 100% 1px no-repeat;
+}
+:root[data-season="festive"] .cn-lights::before,
+:root[data-season="festive"] .cn-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 44px 10px;
+  animation: festive-twinkle 3.2s ease-in-out infinite;
+}
+:root[data-season="festive"] .cn-lights::before {
+  background-image: radial-gradient(circle at 11px 5px, #fff3d6 0 1px, var(--festive-gold) 1.6px, rgba(246, 195, 106, 0.35) 2.6px, transparent 4px);
+}
+:root[data-season="festive"] .cn-lights::after {
+  background-image: radial-gradient(circle at 33px 5px, #ffd9c7 0 1px, var(--brand) 1.6px, rgba(253, 85, 29, 0.35) 2.6px, transparent 4px);
+  animation-delay: -1.6s;
+}
+/* At the very top the bar is see-through and inset; keep the string a touch quieter there. */
+html[data-season="festive"][data-nav-top] .cn-lights { left: 0; right: 0; opacity: 0.7; }
+html[data-season="festive"][data-menu-open] .cn-lights { opacity: 0; }
+
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* WhatsApp button: one soft gold halo shortly after load, then still. */
+:root[data-season="festive"] .festive-halo {
+  animation: festive-halo 2.4s ease-out 2.5s 2;
+}
+@keyframes festive-halo {
+  0% { box-shadow: 0 0 0 0 rgba(246, 195, 106, 0.55), 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+  100% { box-shadow: 0 0 0 18px rgba(246, 195, 106, 0), 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+}
+
+/* The drifting hero lights (FestiveLightsCanvas). Over the hero, but never in the way. */
+.fz-lights-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+}
+
+/* Lights off (the visitor's choice) or reduced motion: everything holds still. */
+html[data-lights="off"] .cn-lights::before,
+html[data-lights="off"] .cn-lights::after,
+html[data-lights="off"] .festive-halo {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="festive"] .cn-lights::before,
+  :root[data-season="festive"] .cn-lights::after,
+  :root[data-season="festive"] .festive-halo {
+    animation: none;
+  }
+}

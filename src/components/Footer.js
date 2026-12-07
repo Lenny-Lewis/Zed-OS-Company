@@ -2,6 +2,8 @@
 
 import { PenSignature } from '@/components/ui/pen-signature'
 import TruckFooter from '@/components/ui/truck-footer'
+import { useSeasonalText } from '@/components/festive/Festive'
+import { FESTIVE_YEAR } from '@/lib/season'
 
 // Same Formspree form as the contact and partner pages.
 async function subscribe({ name, email }) {
@@ -18,6 +20,7 @@ async function subscribe({ name, email }) {
 }
 
 export default function Footer() {
+  const greeting = useSeasonalText('Let’s work together.', `Thank you for building with us in ${FESTIVE_YEAR}.`)
   return (
     <TruckFooter
       // Above the fixed globe and scroll dots on /services (z-40), below the WhatsApp button (z-50).
@@ -26,7 +29,7 @@ export default function Footer() {
       signupNote="News and updates from Zed OS."
       onSubscribe={subscribe}
       status={[
-        { label: 'Let’s work together.', href: '/contact' },
+        { label: greeting, href: '/contact' },
         { label: 'Kisumu, Kenya' },
       ]}
       quickLinks={[

@@ -1,0 +1,104 @@
+/* The festive bar (FestiveBar.jsx). Only loaded in season. */
+
+.fz-bar {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  /* Above page content and the footer (z-45), level with the WhatsApp button, below the header (120). */
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: min(34rem, calc(100vw - 3rem));
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  background: rgba(12, 12, 14, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(246, 195, 106, 0.28);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(253, 85, 29, 0.12);
+  color: #f4f4f5;
+  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  animation: fz-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* Leave room for the WhatsApp button (bottom-right, 3rem wide) on small screens. */
+@media (max-width: 639px) {
+  .fz-bar {
+    left: 1rem;
+    bottom: 1.5rem;
+    max-width: calc(100vw - 1rem - 5.5rem);
+  }
+}
+
+/* Out of the way while the intro plays and while the menu is open. */
+html[data-intro-active] .fz-bar,
+html:not([data-intro-seen]) .fz-bar,
+html[data-menu-open] .fz-bar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.fz-bulb {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--festive-gold, #f6c36a);
+  box-shadow: 0 0 8px 2px rgba(246, 195, 106, 0.6);
+  animation: fz-twinkle 2.6s ease-in-out infinite;
+}
+
+.fz-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.fz-link {
+  color: var(--festive-gold, #f6c36a);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fz-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fz-link:focus-visible { outline: 2px solid var(--festive-gold, #f6c36a); outline-offset: 2px; }
+
+.fz-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 244, 245, 0.6);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.fz-icon:first-of-type { margin-left: 0.35rem; }
+.fz-icon:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.fz-icon:focus-visible { outline: 2px solid var(--festive-gold, #f6c36a); outline-offset: -2px; }
+
+html[data-lights="off"] .fz-bulb {
+  animation: none;
+  background: rgba(246, 195, 106, 0.35);
+  box-shadow: none;
+}
+
+@keyframes fz-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fz-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-bar, .fz-bulb { animation: none; }
+}
